@@ -16,13 +16,44 @@ export default function Contact() {
     service: "",
     message: "",
   })
+  const [isSending, setIsSending] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission here
-    console.log("Form submitted:", formData)
-    alert("Thank you for your message! We will get back to you soon.")
-    setFormData({ name: "", email: "", service: "", message: "" })
+
+    if (isSending) return
+
+    setIsSending(true)
+    setSubmitStatus(null)
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+
+      if (!response.ok) {
+        throw new Error("Email sending failed")
+      }
+
+      setSubmitStatus("success")
+
+      setFormData({
+        name: "",
+        email: "",
+        service: "",
+        message: "",
+      })
+    } catch (error) {
+      console.error("Contact form error:", error)
+      setSubmitStatus("error")
+    } finally {
+      setIsSending(false)
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -116,13 +147,43 @@ export default function Contact() {
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   ></textarea>
                 </div>
+
                 <button
                   type="submit"
-                  className="w-full bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center justify-center"
+                  disabled={isSending}
+                  className="w-full bg-blue-600 text-white px-8 py-3
+             rounded-lg hover:bg-blue-700
+             transition-colors duration-200
+             flex items-center justify-center
+             disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <Send className="w-5 h-5 mr-2" />
-                  {t("contact.form.submit")}
+                  {isSending ? (
+                    <>
+                      <span
+                        className="w-5 h-5 mr-2 border-2 border-white
+                       border-t-transparent rounded-full animate-spin"
+                      />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-5 h-5 mr-2" />
+                      {t("contact.form.submit")}
+                    </>
+                  )}
                 </button>
+
+                {submitStatus === "success" && (
+                  <p role="status" className="text-green-600 text-sm text-center mt-3">
+                    Your message has been sent successfully!
+                  </p>
+                )}
+
+                {submitStatus === "error" && (
+                  <p role="alert" className="text-red-600 text-sm text-center mt-3">
+                    Something went wrong. Please try again.
+                  </p>
+                )}
               </form>
             </div>
 

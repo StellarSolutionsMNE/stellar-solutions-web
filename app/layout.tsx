@@ -7,26 +7,58 @@ import { LanguageProvider } from "./contexts/LanguageContext"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Stellar Solutions - Empowering Your Digital Future",
+  metadataBase: new URL("https://stellarsolutionsmne.me"),
+
+  title: {
+    default: "Stellar Solutions | Software Development & IT Consulting",
+    template: "%s | Stellar Solutions",
+  },
+
   description:
-    "Leading IT company in Montenegro specializing in software development, IT consulting, and digital transformation services.",
-  keywords: "IT consulting, software development, digital transformation, Montenegro, technology solutions",
+    "Stellar Solutions is a software development company based in Montenegro, specializing in Java, Spring Boot, custom ERP solutions, web applications and IT consulting.",
+
+  applicationName: "Stellar Solutions",
+
+  keywords: [
+    "Stellar Solutions",
+    "Stellar Solutions Montenegro",
+    "Software Development Montenegro",
+    "Java Development",
+    "Spring Boot Development",
+    "ERP Software Development",
+    "Custom Software Solutions",
+    "IT Consulting Montenegro",
+    "Web Development",
+  ],
+
   authors: [{ name: "Stellar Solutions" }],
+
   openGraph: {
-    title: "Stellar Solutions - Empowering Your Digital Future",
-    description:
-      "Leading IT company in Montenegro specializing in software development, IT consulting, and digital transformation services.",
     type: "website",
     locale: "en_US",
+    siteName: "Stellar Solutions",
+    title: "Stellar Solutions | Software Development",
+    description:
+      "Professional software development, Java, Spring Boot, ERP solutions and IT consulting from Montenegro.",
   },
-    generator: 'v0.dev'
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Stellar Solutions | Software Development",
+    description: "Custom software, ERP solutions and IT consulting.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={inter.className}>
