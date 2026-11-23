@@ -8,6 +8,9 @@ const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://stellarsolutionsmne.me"),
+  icons: {
+    icon: "/logos/blue-purple-PNG.png",
+  },
 
   title: {
     default: "Stellar Solutions | Software Development & IT Consulting",
