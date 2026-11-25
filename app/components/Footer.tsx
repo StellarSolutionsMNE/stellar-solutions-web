@@ -1,6 +1,6 @@
 "use client"
 import Link from "next/link"
-import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from "lucide-react"
+import { Mail, Phone, MapPin, Linkedin, Instagram, Github } from "lucide-react"
 import { useLanguage } from "../contexts/LanguageContext"
 
 export default function Footer() {
@@ -18,20 +18,29 @@ export default function Footer() {
               <span className="ml-2 text-xl font-bold">Stellar Solutions</span>
             </div>{" "}
             <p className="text-gray-300 mb-4 max-w-md">{t("footer.description")}</p>{" "}
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
-                {" "}
-                <Linkedin className="w-5 h-5" />{" "}
+            <div className="flex gap-4">
+              <a
+                href="https://www.linkedin.com/company/stellar-solutions-mne/"
+                aria-label="Stellar Solutions – LinkedIn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-gray-400 hover:text-blue-400 focus-visible:ring-2 focus-visible:ring-blue-400"
+              >
+                <Linkedin className="h-5 w-5" aria-hidden="true" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
-                {" "}
-                <Twitter className="w-5 h-5" />{" "}
+              <a
+                href="https://www.instagram.com/stellar_solution_mne/"
+                aria-label="Stellar Solutions – Instagram"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-gray-400 hover:text-pink-400 focus-visible:ring-2 focus-visible:ring-pink-400"
+              >
+                <Instagram className="h-5 w-5" aria-hidden="true" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
-                {" "}
-                <Facebook className="w-5 h-5" />{" "}
+              <a
+                href="https://github.com/StellarSolutionsMNE"
+                aria-label="Stellar Solutions – GitHub"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <Github className="h-5 w-5" aria-hidden="true" />
               </a>
-            </div>{" "}
+            </div>
           </div>{" "}
           {/* Quick Links */}{" "}
           <div>
