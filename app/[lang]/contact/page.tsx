@@ -4,9 +4,9 @@ import type React from "react"
 
 import { useState } from "react"
 import { Mail, Phone, MapPin, Send } from "lucide-react"
-import Header from "../components/Header"
-import Footer from "../components/Footer"
-import { useLanguage } from "../contexts/LanguageContext"
+import Header from "@/app/components/Header"
+import Footer from "@/app/components/Footer"
+import { useLanguage } from "@/app/contexts/LanguageContext"
 
 export default function Contact() {
   const { t } = useLanguage()

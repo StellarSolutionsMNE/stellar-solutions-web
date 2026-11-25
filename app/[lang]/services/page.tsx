@@ -1,9 +1,9 @@
 "use client"
 
 import { Code, Users, Cloud, Shield, Palette, Database, ArrowRight } from "lucide-react"
-import Header from "../components/Header"
-import Footer from "../components/Footer"
-import { useLanguage } from "../contexts/LanguageContext"
+import Header from "@/app/components/Header"
+import Footer from "@/app/components/Footer"
+import { useLanguage } from "@/app/contexts/LanguageContext"
 
 export default function Services() {
   const { t } = useLanguage()

@@ -1,8 +1,10 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
-import "./globals.css"
-import { LanguageProvider } from "./contexts/LanguageContext"
+import "../globals.css"
+import { notFound } from "next/navigation"
+import { isLanguage, languages } from "../languages"
+import { LanguageProvider } from "@/app/contexts/LanguageContext"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -61,11 +63,26 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return languages.map((lang) => ({ lang }))
+}
+
+export default async function RootLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Promise<{ lang: string }>
+}) {
+  const { lang } = await params
+  if (!isLanguage(lang)) notFound()
+
   return (
-    <html lang="en">
+    <html lang={lang === "me" ? "cnr" : lang}>
       <body className={inter.className}>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider language={lang}>{children}</LanguageProvider>
       </body>
     </html>
   )

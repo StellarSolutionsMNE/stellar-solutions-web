@@ -1,10 +1,10 @@
 "use client"
 
 import { Users, Target, Award, TrendingUp } from "lucide-react"
-import Header from "../components/Header"
-import Footer from "../components/Footer"
-import { useLanguage } from "../contexts/LanguageContext"
-import GalaxyBackground from "../components/GalaxyBackground"
+import Header from "@/app/components/Header"
+import Footer from "@/app/components/Footer"
+import { useLanguage } from "@/app/contexts/LanguageContext"
+import GalaxyBackground from "@/app/components/GalaxyBackground"
 
 export default function About() {
   const { t } = useLanguage()

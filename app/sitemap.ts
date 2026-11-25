@@ -1,17 +1,15 @@
 import type { MetadataRoute } from "next"
+import { languages } from "./languages"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://stellarsolutionsmne.me"
+  const pages = ["", "/about", "/services", "/contact"]
 
-  const pages = [
-    "",
-    "/contact",
-    // Dodaj ostale postojeće javne stranice
-  ]
-
-  return pages.map((page) => ({
-    url: `${baseUrl}${page}`,
-    changeFrequency: "monthly",
-    priority: page === "" ? 1 : 0.7,
-  }))
+  return languages.flatMap((lang) =>
+    pages.map((page) => ({
+      url: `${baseUrl}/${lang}${page}`,
+      changeFrequency: "monthly" as const,
+      priority: page === "" ? 1 : 0.7,
+    })),
+  )
 }

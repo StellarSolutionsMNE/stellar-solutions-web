@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return ["/", "/about", "/services", "/contact", "/careers"].map((source) => ({
+      source,
+      destination: source === "/" ? "/me" : `/me${source}`,
+      permanent: true,
+    }))
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

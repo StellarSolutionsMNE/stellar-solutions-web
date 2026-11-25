@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin, Linkedin, Instagram, Github } from "lucide-react"
 import { useLanguage } from "../contexts/LanguageContext"
 
 export default function Footer() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   return (
     <footer className="bg-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -50,32 +50,32 @@ export default function Footer() {
               {" "}
               <li>
                 {" "}
-                <Link href="/" className="text-gray-300 hover:text-white transition-colors">
+                <Link href={`/${language}`} className="text-gray-300 hover:text-white transition-colors">
                   {" "}
                   {t("nav.home")}{" "}
                 </Link>{" "}
               </li>{" "}
               <li>
-                <Link href="/about" className="text-gray-300 hover:text-white transition-colors">
+                <Link href={`/${language}/about`} className="text-gray-300 hover:text-white transition-colors">
                   {" "}
                   {t("nav.about")}{" "}
                 </Link>
               </li>{" "}
               <li>
                 {" "}
-                <Link href="/services" className="text-gray-300 hover:text-white transition-colors">
+                <Link href={`/${language}/services`} className="text-gray-300 hover:text-white transition-colors">
                   {" "}
                   {t("nav.services")}{" "}
                 </Link>{" "}
               </li>{" "}
               <li>
-                <Link href="/contact" className="text-gray-300 hover:text-white transition-colors">
+                <Link href={`/${language}/contact`} className="text-gray-300 hover:text-white transition-colors">
                   {" "}
                   {t("nav.contact")}{" "}
                 </Link>{" "}
               </li>{" "}
               <li className="hidden">
-                <Link href="/careers" className="text-gray-300 hover:text-white transition-colors">
+                <Link href={`/${language}/careers`} className="text-gray-300 hover:text-white transition-colors">
                   {" "}
                   {t("nav.careers")}{" "}
                 </Link>{" "}

@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { ArrowRight, Code, Users, Shield, Cloud, Palette, ChevronLeft, ChevronRight, Star } from "lucide-react"
-import Header from "./components/Header"
-import Footer from "./components/Footer"
-import { useLanguage } from "./contexts/LanguageContext"
+import Header from "@/app/components/Header"
+import Footer from "@/app/components/Footer"
+import { useLanguage } from "@/app/contexts/LanguageContext"
 import Image from "next/image"
-import ParticleBackground from "./components/ParticleBackground"
+import ParticleBackground from "@/app/components/ParticleBackground"
 
 export default function Home() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [currentTestimonial, setCurrentTestimonial] = useState(0)
 
   const services = [
@@ -106,7 +106,7 @@ export default function Home() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/contact"
+                href={`/${language}/contact`}
                 className="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200"
               >
                 {t("hero.cta.contact")}
@@ -114,7 +114,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/services"
+                href={`/${language}/services`}
                 className="inline-flex items-center px-8 py-3 border border-gray-300 text-base font-medium rounded-lg text-gray-700 bg-white/90 backdrop-blur-sm hover:bg-gray-50 transition-colors duration-200"
               >
                 {t("hero.cta.work")}
@@ -143,7 +143,7 @@ export default function Home() {
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">{service.title}</h3>
                 <p className="text-gray-600 mb-6">{service.description}</p>
                 <Link
-                  href="/services"
+                  href={`/${language}/services`}
                   className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium"
                 >
                   {t("services.learn.more")}

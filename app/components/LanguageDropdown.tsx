@@ -1,6 +1,8 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import type { Language } from "../languages"
 import { ChevronDown } from "lucide-react"
 import { useLanguage } from "../contexts/LanguageContext"
 
@@ -14,7 +16,8 @@ const languages = [
 
 export default function LanguageDropdown() {
   const [isOpen, setIsOpen] = useState(false)
-  const { language, setLanguage } = useLanguage()
+  const { language } = useLanguage()
+  const router = useRouter()
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   const currentLanguage = languages.find((lang) => lang.code === language) || languages[0]
@@ -32,8 +35,11 @@ export default function LanguageDropdown() {
     }
   }, [])
 
-  const handleLanguageSelect = (langCode: string) => {
-    setLanguage(langCode as any)
+  const handleLanguageSelect = (langCode: Language) => {
+    const url = new URL(window.location.href)
+    const segments = url.pathname.split("/")
+    segments[1] = langCode
+    router.push(segments.join("/") + url.search + url.hash, { scroll: false })
     setIsOpen(false)
   }
 

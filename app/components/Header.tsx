@@ -8,7 +8,7 @@ import LanguageDropdown from "./LanguageDropdown"
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   const navigation = [
     { name: t("nav.home"), href: "/" },
@@ -24,7 +24,7 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center">
+            <Link href={`/${language}`} className="flex items-center">
               <img src="/logos/blue-purple-PNG.png" alt="Stellar Solutions Logo" className="w-12 h-8 rounded-lg" />
               <span className="ml-2 text-xl font-bold text-gray-900">Stellar Solutions</span>
             </Link>
@@ -36,7 +36,7 @@ export default function Header() {
               {navigation.map((item) => (
                 <Link
                   key={item.name}
-                  href={item.href}
+                  href={item.href === "/" ? `/${language}` : `/${language}${item.href}`}
                   className="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
                 >
                   {item.name}
@@ -68,7 +68,7 @@ export default function Header() {
               {navigation.map((item) => (
                 <Link
                   key={item.name}
-                  href={item.href}
+                  href={item.href === "/" ? `/${language}` : `/${language}${item.href}`}
                   className="text-gray-600 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium"
                   onClick={() => setIsMenuOpen(false)}
                 >
