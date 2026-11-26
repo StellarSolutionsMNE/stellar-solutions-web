@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { useLanguage } from "../contexts/LanguageContext"
+import { workTitles } from "../[lang]/work/content"
 import LanguageDropdown from "./LanguageDropdown"
 
 export default function Header() {
@@ -14,6 +15,7 @@ export default function Header() {
     { name: t("nav.home"), href: "/" },
     { name: t("nav.about"), href: "/about" },
     { name: t("nav.services"), href: "/services" },
+    { name: workTitles[language], href: "/work" },
     { name: t("nav.contact"), href: "/contact" },
     // { name: t("nav.careers"), href: "/careers" },
   ]
