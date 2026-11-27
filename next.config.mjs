@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return ["/", "/about", "/services", "/contact", "/careers"].map((source) => ({
+    return ["/", "/about", "/services", "/contact", "/careers", "/work"].map((source) => ({
       source,
       destination: source === "/" ? "/me" : `/me${source}`,
       permanent: true,
@@ -14,11 +14,11 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    domains: ['placeholder.svg'],
+    domains: ["placeholder.svg"],
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: '**',
+        protocol: "https",
+        hostname: "**",
       },
     ],
     unoptimized: true,

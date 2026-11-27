@@ -1,149 +1,156 @@
 import type { Language } from "@/app/languages"
 
-export const workTitles = {
-  me: "Naš rad",
-  en: "Our work",
-  de: "Unsere Arbeit",
-  tr: "Çalışmalarımız",
-  ru: "Наши работы",
-} satisfies Record<Language, string>
+export type CvLocale = "en" | "de" | "sr"
 
-export const workContent = {
+type Project = {
+  title: string
+  role: string
+  body: string
+}
+
+type WorkContent = {
+  intro: string
+  projects: Project[]
+  download: Record<CvLocale, string>
+}
+
+export const workTitles: Record<Language, string> = {
+  me: "Projekti",
+  en: "Work",
+  de: "Projekte",
+  tr: "Projeler",
+  ru: "Проекты",
+}
+
+export const workContent: Record<Language, WorkContent> = {
   en: {
     intro:
-      "Three examples from Vladan Babić’s work. The first was delivered through Stellar Solutions. The other two come from earlier developer roles.",
+      "Selected Java backend work: enterprise platforms, microservices, integrations and banking systems built with Java, Spring Boot, REST/SOAP and SQL.",
     projects: [
       {
-        title: "Enterprise application development",
-        role: "Java developer · Stellar Solutions engagement",
-        body: "Vladan extended an existing enterprise application across its desktop and service layers. He implemented features in Eclipse RCP/SWT and Spring, integrated REST and SOAP services and wrote JUnit regression tests. The team used Maven and Jenkins for builds.",
+        title: "Enterprise Platform & Microservices",
+        role: "Java Software Developer · AMETRAS GmbH",
+        body: "Java/Spring Boot backend development on a large enterprise platform combining a monolith with Spring-based services. Contributed to the migration towards microservices, built REST/SOAP integrations, traced defects across service boundaries and implemented features for logistics, warehouse management and point-of-sale workflows, backed by JUnit tests, Maven and Jenkins.",
       },
       {
-        title: "Core banking and messaging",
-        role: "Core banking developer · Previous employment",
-        body: "Retail and business banking workflows depended on Oracle procedures and asynchronous messages. Vladan maintained Oracle Forms, tuned PL/SQL queries and tested RabbitMQ payloads and workflow behaviour under load.",
+        title: "Messaging & Data Processing",
+        role: "Core Banking Developer · CKB / OTP Group",
+        body: "Integrated and tested asynchronous, message-based communication with RabbitMQ, developed and optimized Oracle SQL and PL/SQL for business-critical banking applications, and ran performance and load tests on application and messaging workflows.",
       },
       {
-        title: "Mobile API integration",
-        role: "Junior mobile developer · Previous employment",
-        body: "A mobile client needed business data from backend services. Vladan implemented REST endpoints in Node.js and Express, connected MongoDB and checked requests in Postman during React Native integration.",
+        title: "Backend APIs & Data Handling",
+        role: "Junior Mobile Developer · Datalab",
+        body: "Built backend functionality with Node.js and Express, designed and tested REST APIs, worked with MongoDB and integrated React Native mobile applications with backend services.",
       },
     ],
     download: {
-      en: "Download CV · English (PDF)",
-      de: "Download CV · German (PDF)",
-      sr: "Download CV · Serbian (PDF)",
+      en: "Download CV (English)",
+      de: "Download CV (German)",
+      sr: "Download CV (Serbian)",
     },
   },
   me: {
     intro:
-      "Tri primjera iz rada Vladana Babića. Prvi je realizovan kroz Stellar Solutions, a druga dva potiču iz prethodnih zaposlenja.",
+      "Izdvojeni Java backend projekti: enterprise platforme, mikroservisi, integracije i bankarski sistemi razvijeni uz Java, Spring Boot, REST/SOAP i SQL.",
     projects: [
       {
-        title: "Razvoj poslovne aplikacije",
-        role: "Java developer · Angažman preko Stellar Solutions",
-        body: "Vladan je razvijao nove funkcionalnosti u desktop i servisnom sloju postojeće poslovne aplikacije. Radio je u Eclipse RCP/SWT i Springu, integrisao REST i SOAP servise i pisao JUnit regresione testove. Za izgradnju aplikacije tim je koristio Maven i Jenkins.",
+        title: "Enterprise platforma i mikroservisi",
+        role: "Java Software Developer · AMETRAS GmbH",
+        body: "Razvoj Java/Spring Boot backend funkcionalnosti na velikoj enterprise platformi koja kombinuje monolitnu aplikaciju i Spring servise. Učešće u migraciji ka mikroservisima, REST/SOAP integracije, analiza grešaka kroz granice servisa i implementacija funkcionalnosti za logistiku, upravljanje skladištem i point-of-sale procese, uz JUnit testove, Maven i Jenkins.",
       },
       {
-        title: "Bankarski sistem i razmjena poruka",
-        role: "Developer bankarskih sistema · Prethodno zaposlenje",
-        body: "Procesi za stanovništvo i privredu zavisili su od Oracle procedura i asinhronih poruka. Vladan je održavao Oracle Forms, optimizovao PL/SQL upite i testirao RabbitMQ poruke i ponašanje procesa pod opterećenjem.",
+        title: "Messaging i obrada podataka",
+        role: "Core Banking Developer · CKB / OTP Group",
+        body: "Integracija i testiranje asinhrone komunikacije putem RabbitMQ-a, razvoj i optimizacija Oracle SQL i PL/SQL procedura za poslovno kritične bankarske aplikacije, kao i testiranje performansi i opterećenja aplikacionih i messaging tokova.",
       },
       {
-        title: "API za mobilnu aplikaciju",
-        role: "Junior mobilni developer · Prethodno zaposlenje",
-        body: "Mobilnoj aplikaciji bili su potrebni poslovni podaci sa servera. Vladan je implementirao REST rute u Node.js i Expressu, povezao MongoDB i provjeravao zahtjeve u Postmanu tokom integracije sa React Native aplikacijom.",
+        title: "Backend API-ji i obrada podataka",
+        role: "Junior Mobile Developer · Datalab",
+        body: "Razvoj backend funkcionalnosti uz Node.js i Express, dizajn i testiranje REST API-ja, rad sa MongoDB bazom i integracija React Native mobilnih aplikacija sa backend servisima.",
       },
     ],
     download: {
-      en: "Preuzmi CV · engleski (PDF)",
-      de: "Preuzmi CV · njemački (PDF)",
-      sr: "Preuzmi CV · srpski (PDF)",
+      en: "Preuzmi CV (engleski)",
+      de: "Preuzmi CV (njemački)",
+      sr: "Preuzmi CV (srpski)",
     },
   },
   de: {
     intro:
-      "Drei Beispiele aus der Arbeit von Vladan Babić. Das erste Projekt lief über Stellar Solutions, die beiden weiteren stammen aus früheren Anstellungen.",
+      "Ausgewählte Java-Backend-Projekte: Enterprise-Plattformen, Microservices, Integrationen und Bankensysteme mit Java, Spring Boot, REST/SOAP und SQL.",
     projects: [
       {
-        title: "Entwicklung einer Unternehmensanwendung",
-        role: "Java-Entwickler · Einsatz über Stellar Solutions",
-        body: "Vladan erweiterte eine bestehende Unternehmensanwendung in der Desktop- und Serviceschicht. Er entwickelte Funktionen mit Eclipse RCP/SWT und Spring, integrierte REST- und SOAP-Dienste und schrieb Regressionstests mit JUnit. Für die Builds nutzte das Team Maven und Jenkins.",
+        title: "Enterprise-Plattform & Microservices",
+        role: "Java Software Developer · AMETRAS GmbH",
+        body: "Java/Spring-Boot-Backend-Entwicklung auf einer großen Enterprise-Plattform aus Monolith und Spring-basierten Services. Mitarbeit an der Migration zu Microservices, REST/SOAP-Integrationen, Fehleranalyse über Servicegrenzen hinweg sowie Umsetzung von Funktionen für Logistik, Lagerverwaltung und Point-of-Sale, abgesichert mit JUnit, Maven und Jenkins.",
       },
       {
-        title: "Kernbankensystem und Messaging",
-        role: "Kernbankenentwickler · Frühere Anstellung",
-        body: "Abläufe für Privat- und Firmenkunden nutzten Oracle-Prozeduren und asynchrone Nachrichten. Vladan wartete Oracle-Forms-Anwendungen, optimierte PL/SQL-Abfragen und testete RabbitMQ-Nachrichten und Abläufe unter Last.",
+        title: "Messaging & Datenverarbeitung",
+        role: "Core Banking Developer · CKB / OTP Group",
+        body: "Integration und Test asynchroner, nachrichtenbasierter Kommunikation mit RabbitMQ, Entwicklung und Optimierung von Oracle SQL und PL/SQL für geschäftskritische Bankanwendungen sowie Performance- und Lasttests von Anwendungs- und Messaging-Workflows.",
       },
       {
-        title: "API-Integration für eine mobile Anwendung",
-        role: "Junior Mobile Developer · Frühere Anstellung",
-        body: "Eine mobile Anwendung benötigte Geschäftsdaten aus dem Backend. Vladan implementierte REST-Endpunkte mit Node.js und Express, band MongoDB an und prüfte die Aufrufe bei der React-Native-Integration mit Postman.",
+        title: "Backend-APIs & Datenverarbeitung",
+        role: "Junior Mobile Developer · Datalab",
+        body: "Entwicklung von Backend-Funktionen mit Node.js und Express, Design und Test von REST-APIs, Arbeit mit MongoDB und Anbindung von React-Native-Apps an Backend-Services.",
       },
     ],
     download: {
-      en: "Lebenslauf herunterladen · Englisch (PDF)",
-      de: "Lebenslauf herunterladen · Deutsch (PDF)",
-      sr: "Lebenslauf herunterladen · Serbisch (PDF)",
+      en: "Lebenslauf herunterladen (Englisch)",
+      de: "Lebenslauf herunterladen (Deutsch)",
+      sr: "Lebenslauf herunterladen (Serbisch)",
     },
   },
   tr: {
     intro:
-      "Vladan Babić’in çalışmalarından üç örnek. İlki Stellar Solutions üzerinden yürütüldü. Diğer ikisi önceki iş deneyimlerinden geliyor.",
+      "Seçilmiş Java backend çalışmaları: Java, Spring Boot, REST/SOAP ve SQL ile geliştirilen kurumsal platformlar, mikroservisler, entegrasyonlar ve bankacılık sistemleri.",
     projects: [
       {
-        title: "Kurumsal uygulama geliştirme",
-        role: "Java geliştiricisi · Stellar Solutions üzerinden",
-        body: "Vladan, mevcut bir kurumsal uygulamanın masaüstü ve servis katmanlarını geliştirdi. Eclipse RCP/SWT ve Spring ile özellikler ekledi, REST ve SOAP servislerini entegre etti ve JUnit regresyon testleri yazdı. Ekip derleme için Maven ve Jenkins kullandı.",
+        title: "Kurumsal Platform ve Mikroservisler",
+        role: "Java Software Developer · AMETRAS GmbH",
+        body: "Monolitik uygulama ile Spring tabanlı servisleri birleştiren büyük bir kurumsal platformda Java/Spring Boot backend geliştirme. Mikroservislere geçişe katkı, REST/SOAP entegrasyonları, servisler arası hata analizi ve lojistik, depo yönetimi ve satış noktası süreçleri için özellik geliştirme; JUnit, Maven ve Jenkins ile.",
       },
       {
-        title: "Temel bankacılık ve mesajlaşma",
-        role: "Temel bankacılık geliştiricisi · Önceki iş deneyimi",
-        body: "Bireysel ve kurumsal bankacılık süreçleri Oracle prosedürleri ve asenkron mesajlarla çalışıyordu. Vladan, Oracle Forms uygulamalarını sürdürdü, PL/SQL sorgularını iyileştirdi, RabbitMQ mesajlarını ve süreçlerin yük altındaki davranışını test etti.",
+        title: "Mesajlaşma ve Veri İşleme",
+        role: "Core Banking Developer · CKB / OTP Group",
+        body: "RabbitMQ ile asenkron, mesaj tabanlı iletişimin entegrasyonu ve testi, kritik bankacılık uygulamaları için Oracle SQL ve PL/SQL geliştirme ve optimizasyonu, uygulama ve mesajlaşma akışlarında performans ve yük testleri.",
       },
       {
-        title: "Mobil API entegrasyonu",
-        role: "Junior mobil geliştirici · Önceki iş deneyimi",
-        body: "Mobil istemcinin arka uçtaki iş verilerine erişmesi gerekiyordu. Vladan, Node.js ve Express ile REST uçları geliştirdi, MongoDB bağlantısını kurdu ve React Native entegrasyonunda istekleri Postman ile kontrol etti.",
+        title: "Backend API'leri ve Veri Yönetimi",
+        role: "Junior Mobile Developer · Datalab",
+        body: "Node.js ve Express ile backend geliştirme, REST API tasarımı ve testi, MongoDB ile çalışma ve React Native mobil uygulamalarının backend servislerine entegrasyonu.",
       },
     ],
     download: {
-      en: "Özgeçmişi indir · İngilizce (PDF)",
-      de: "Özgeçmişi indir · Almanca (PDF)",
-      sr: "Özgeçmişi indir · Sırpça (PDF)",
+      en: "CV'yi indir (İngilizce)",
+      de: "CV'yi indir (Almanca)",
+      sr: "CV'yi indir (Sırpça)",
     },
   },
   ru: {
     intro:
-      "Три примера из практики Владана Бабича. Первый проект выполнен через Stellar Solutions, два других относятся к предыдущим местам работы.",
+      "Избранные проекты Java-бэкенда: корпоративные платформы, микросервисы, интеграции и банковские системы на Java, Spring Boot, REST/SOAP и SQL.",
     projects: [
       {
-        title: "Разработка корпоративного приложения",
-        role: "Java-разработчик · Проект через Stellar Solutions",
-        body: "Владан расширял настольную и сервисную части корпоративного приложения. Он разрабатывал функции на Eclipse RCP/SWT и Spring, интегрировал REST- и SOAP-сервисы и писал регрессионные тесты JUnit. Для сборки команда использовала Maven и Jenkins.",
+        title: "Корпоративная платформа и микросервисы",
+        role: "Java Software Developer · AMETRAS GmbH",
+        body: "Разработка бэкенда на Java/Spring Boot для крупной корпоративной платформы, объединяющей монолит и сервисы на Spring. Участие в миграции на микросервисы, REST/SOAP-интеграции, анализ дефектов на границах сервисов и реализация функций для логистики, управления складом и точек продаж с использованием JUnit, Maven и Jenkins.",
       },
       {
-        title: "Банковская система и обмен сообщениями",
-        role: "Разработчик банковских систем · Предыдущее место работы",
-        body: "Процессы для частных и корпоративных клиентов опирались на процедуры Oracle и асинхронные сообщения. Владан сопровождал Oracle Forms, оптимизировал запросы PL/SQL, проверял сообщения RabbitMQ и поведение системы под нагрузкой.",
+        title: "Обмен сообщениями и обработка данных",
+        role: "Core Banking Developer · CKB / OTP Group",
+        body: "Интеграция и тестирование асинхронного обмена сообщениями через RabbitMQ, разработка и оптимизация Oracle SQL и PL/SQL для критически важных банковских приложений, нагрузочное тестирование приложений и потоков сообщений.",
       },
       {
-        title: "Интеграция API мобильного приложения",
-        role: "Младший мобильный разработчик · Предыдущее место работы",
-        body: "Мобильному приложению требовались данные серверных систем. Владан реализовал REST-интерфейсы на Node.js и Express, подключил MongoDB и проверял запросы в Postman при интеграции с React Native.",
+        title: "Backend API и работа с данными",
+        role: "Junior Mobile Developer · Datalab",
+        body: "Разработка бэкенда на Node.js и Express, проектирование и тестирование REST API, работа с MongoDB и интеграция мобильных приложений React Native с бэкенд-сервисами.",
       },
     ],
     download: {
-      en: "Скачать резюме · английский (PDF)",
-      de: "Скачать резюме · немецкий (PDF)",
-      sr: "Скачать резюме · сербский (PDF)",
+      en: "Скачать CV (английский)",
+      de: "Скачать CV (немецкий)",
+      sr: "Скачать CV (сербский)",
     },
   },
-} satisfies Record<
-  Language,
-  {
-    intro: string
-    projects: Array<{ title: string; role: string; body: string }>
-    download: Record<"en" | "de" | "sr", string>
-  }
->
+}
