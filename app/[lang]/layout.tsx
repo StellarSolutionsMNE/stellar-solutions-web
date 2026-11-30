@@ -12,7 +12,7 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   metadataBase: new URL("https://stellarsolutionsmne.me"),
   icons: {
-    icon: "/logos/blue-purple-PNG.png",
+    icon: "/favicon.png",
   },
 
   title: {
@@ -83,7 +83,13 @@ export default async function RootLayout({
   return (
     <html suppressHydrationWarning lang={lang === "me" ? "cnr" : lang}>
       <body className={`${inter.className} dark:bg-slate-950 dark:text-slate-100`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="stellar-theme" disableTransitionOnChange>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          storageKey="stellar-theme"
+          disableTransitionOnChange
+        >
           <LanguageProvider language={lang}>{children}</LanguageProvider>
         </ThemeProvider>
       </body>
