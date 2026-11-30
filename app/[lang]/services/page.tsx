@@ -84,45 +84,45 @@ export default function Services() {
   ]
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-slate-900">
       <Header />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-20">
+      <section className="bg-gradient-to-br from-blue-50 dark:from-slate-950 to-indigo-100 dark:to-indigo-950 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">{t("services.title")}</h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t("services.subtitle")}</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-slate-100 mb-6">{t("services.title")}</h1>
+            <p className="text-xl text-gray-600 dark:text-slate-300 max-w-3xl mx-auto">{t("services.subtitle")}</p>
           </div>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {services.map((service, index) => (
               <div
                 key={index}
-                className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-gray-100 dark:border-slate-700 overflow-hidden hover:shadow-xl transition-shadow duration-300"
               >
                 <div className="p-8">
                   <div className="flex items-center mb-6">
-                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-                      <service.icon className="w-6 h-6 text-blue-600" />
+                    <div className="w-12 h-12 bg-blue-100 dark:bg-blue-950 rounded-lg flex items-center justify-center mr-4">
+                      <service.icon className="w-6 h-6 text-blue-600 dark:text-blue-300" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">{service.title}</h3>
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-slate-100">{service.title}</h3>
                   </div>
-                  <p className="text-gray-600 mb-6">{service.description}</p>
+                  <p className="text-gray-600 dark:text-slate-300 mb-6">{service.description}</p>
                   <ul className="space-y-3 mb-8">
                     {service.features.map((feature, featureIndex) => (
                       <li key={featureIndex} className="flex items-center">
                         <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
-                        <span className="text-gray-700">{feature}</span>
+                        <span className="text-gray-700 dark:text-slate-200">{feature}</span>
                       </li>
                     ))}
                   </ul>
-                  <button className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+                  <button className="inline-flex items-center text-blue-600 dark:text-blue-300 hover:text-blue-700 dark:hover:text-blue-200 font-medium">
                     {t("services.learn.more")}
                     <ArrowRight className="ml-1 w-4 h-4" />
                   </button>
@@ -134,11 +134,11 @@ export default function Services() {
       </section>
 
       {/* Process Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50 dark:bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("services.process")}</h2>
-            <p className="text-xl text-gray-600">{t("services.process.desc")}</p>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-4">{t("services.process")}</h2>
+            <p className="text-xl text-gray-600 dark:text-slate-300">{t("services.process.desc")}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
@@ -151,8 +151,8 @@ export default function Services() {
                 <div className="bg-blue-600 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 text-xl font-bold">
                   {phase.step}
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{phase.title}</h3>
-                <p className="text-gray-600">{phase.description}</p>
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-slate-100 mb-4">{phase.title}</h3>
+                <p className="text-gray-600 dark:text-slate-300">{phase.description}</p>
               </div>
             ))}
           </div>

@@ -50,7 +50,7 @@ export default function About() {
   ]
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-slate-900">
       <Header />
 
       {/* Hero Section */}
@@ -66,36 +66,36 @@ export default function About() {
       </section>
 
       {/* Mission Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">{t("about.mission")}</h2>
-              <p className="text-lg text-gray-600 mb-6">{t("about.mission.text")}</p>
-              <p className="text-lg text-gray-600">{t("about.mission.text2")}</p>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-6">{t("about.mission")}</h2>
+              <p className="text-lg text-gray-600 dark:text-slate-300 mb-6">{t("about.mission.text")}</p>
+              <p className="text-lg text-gray-600 dark:text-slate-300">{t("about.mission.text2")}</p>
             </div>
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-xl p-8">
-              <Target className="w-16 h-16 text-blue-600 mb-6" />
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">{t("about.vision")}</h3>
-              <p className="text-gray-600">{t("about.vision.text")}</p>
+            <div className="bg-gradient-to-br from-blue-50 dark:from-slate-950 to-indigo-100 dark:to-indigo-950 rounded-xl p-8">
+              <Target className="w-16 h-16 text-blue-600 dark:text-blue-300 mb-6" />
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-slate-100 mb-4">{t("about.vision")}</h3>
+              <p className="text-gray-600 dark:text-slate-300">{t("about.vision.text")}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50 dark:bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("about.why.title")}</h2>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-4">{t("about.why.title")}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="bg-white rounded-xl p-8 shadow-lg">
-                  <stat.icon className="w-12 h-12 text-blue-600 mx-auto mb-4" />
-                  <div className="text-4xl font-bold text-gray-900 mb-2">{stat.value}</div>
-                  <div className="text-gray-600">{stat.label}</div>
+                <div className="bg-white dark:bg-slate-900 rounded-xl p-8 shadow-lg">
+                  <stat.icon className="w-12 h-12 text-blue-600 dark:text-blue-300 mx-auto mb-4" />
+                  <div className="text-4xl font-bold text-gray-900 dark:text-slate-100 mb-2">{stat.value}</div>
+                  <div className="text-gray-600 dark:text-slate-300">{stat.label}</div>
                 </div>
               </div>
             ))}
@@ -104,19 +104,19 @@ export default function About() {
       </section>
 
       {/* Values Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("about.values")}</h2>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-4">{t("about.values")}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
               <div key={index} className="text-center">
-                <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-blue-600 font-bold text-xl">{value.title[0]}</span>
+                <div className="bg-blue-100 dark:bg-blue-950 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                  <span className="text-blue-600 dark:text-blue-300 font-bold text-xl">{value.title[0]}</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{value.title}</h3>
-                <p className="text-gray-600">{value.description}</p>
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-slate-100 mb-4">{value.title}</h3>
+                <p className="text-gray-600 dark:text-slate-300">{value.description}</p>
               </div>
             ))}
           </div>
@@ -124,22 +124,22 @@ export default function About() {
       </section>
 
       {/* Team Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50 dark:bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t("about.team")}</h2>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-4">{t("about.team")}</h2>
 
-            <p className="text-xl text-gray-600">{t("about.team.meet")}</p>
+            <p className="text-xl text-gray-600 dark:text-slate-300">{t("about.team.meet")}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {team.map((member, index) => (
               <div
                 key={index}
-                className="group bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl"
+                className="group bg-white dark:bg-slate-900 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl"
               >
                 {/* Image */}
-                <div className="relative h-72 bg-white overflow-hidden">
+                <div className="relative h-72 bg-white dark:bg-slate-900 overflow-hidden">
                   <img
                     src={member.image || "/placeholder.svg"}
                     alt={member.name}
@@ -156,9 +156,9 @@ export default function About() {
 
                 {/* Name + Role always visible */}
                 <div className="p-6">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{member.name}</h3>
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-slate-100 mb-2">{member.name}</h3>
 
-                  <p className="text-blue-600 font-medium">{member.role}</p>
+                  <p className="text-blue-600 dark:text-blue-300 font-medium">{member.role}</p>
                 </div>
               </div>
             ))}

@@ -4,6 +4,7 @@ import { Inter } from "next/font/google"
 import "../globals.css"
 import { notFound } from "next/navigation"
 import { isLanguage, languages } from "../languages"
+import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/app/contexts/LanguageContext"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -80,9 +81,11 @@ export default async function RootLayout({
   if (!isLanguage(lang)) notFound()
 
   return (
-    <html lang={lang === "me" ? "cnr" : lang}>
-      <body className={inter.className}>
-        <LanguageProvider language={lang}>{children}</LanguageProvider>
+    <html suppressHydrationWarning lang={lang === "me" ? "cnr" : lang}>
+      <body className={`${inter.className} dark:bg-slate-950 dark:text-slate-100`}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="stellar-theme" disableTransitionOnChange>
+          <LanguageProvider language={lang}>{children}</LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
