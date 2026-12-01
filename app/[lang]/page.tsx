@@ -69,11 +69,11 @@ export default function Home() {
   ]
 
   const clients = [
-    { name: "AI Coding", logo: "/logos/ai-coding.png" },
-    { name: "Lunar", logo: "/logos/lunar.png" },
-    { name: "Ametras", logo: "/logos/ametras.png" },
-    { name: "Mitrotech", logo: "/logos/mitro-tech.png" },
-    { name: "Crveni krst Crne Gore", logo: "/logos/Crveni-krst.png" },
+    { name: "AI Coding", logo: "/logos/ai-coding.png", url: "https://www.companywall.me/firma/ai-coding-doo/MME6b6wR" },
+    { name: "Lunar", logo: "/logos/lunar.png", url: "https://www.domapay.me/" },
+    { name: "Ametras", logo: "/logos/ametras.png", url: "https://www.ametras.com/ametras-itec/startseite.html" },
+    { name: "Mitrotech", logo: "/logos/mitro-tech.png", url: "https://mitrotech.me" },
+    { name: "Crveni krst Crne Gore", logo: "/logos/Crveni-krst.png", url: "https://ckcg.me/" },
   ]
 
   useEffect(() => {
@@ -101,7 +101,9 @@ export default function Home() {
           {/* Content */}
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-slate-100 mb-6">{t("hero.tagline")}</h1>
+              <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-slate-100 mb-6">
+                {t("hero.tagline")}
+              </h1>
 
               <p className="text-xl text-gray-600 dark:text-slate-300 mb-8 max-w-3xl mx-auto">{t("hero.subtitle")}</p>
 
@@ -129,7 +131,9 @@ export default function Home() {
         <section className="py-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-[1px]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-slate-100 mb-4">{t("services.title")}</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-slate-100 mb-4">
+                {t("services.title")}
+              </h2>
               <p className="text-xl text-gray-600 dark:text-slate-300 max-w-3xl mx-auto">{t("services.subtitle")}</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -160,7 +164,9 @@ export default function Home() {
         <section className="py-20 bg-gray-50 dark:bg-slate-950">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-slate-100 mb-4">{t("services.coments")}</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-slate-100 mb-4">
+                {t("services.coments")}
+              </h2>
             </div>
             <div className="relative max-w-4xl mx-auto">
               <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg p-8 md:p-12">
@@ -173,7 +179,9 @@ export default function Home() {
                   "{testimonials[currentTestimonial].text}"
                 </blockquote>
                 <div className="text-center">
-                  <div className="font-semibold text-gray-900 dark:text-slate-100">{testimonials[currentTestimonial].name}</div>
+                  <div className="font-semibold text-gray-900 dark:text-slate-100">
+                    {testimonials[currentTestimonial].name}
+                  </div>
                   <div className="text-gray-600 dark:text-slate-300">{testimonials[currentTestimonial].company}</div>
                 </div>
               </div>
@@ -201,23 +209,40 @@ export default function Home() {
             <div className="text-center mb-12">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100 mb-4">{t("services.companies")}</h2>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60 dark:opacity-100">
-              {clients.map((client, index) => (
-                <div key={index} className="text-center">
-                  <div className="bg-gray-100 rounded-lg p-3 flex items-center justify-center">
-                    <div className="flex flex-col items-center justify-center gap-2">
-                      <Image
-                        src={client.logo}
-                        alt={client.name}
-                        width={120}
-                        height={40}
-                        className="max-h-10 w-auto object-contain"
-                      />
-                      <span className="text-gray-600 font-semibold">{client.name}</span>
-                    </div>
+            <div className="grid grid-cols-2 items-center gap-8 md:grid-cols-5">
+              {clients.map((client) => {
+                const cardClass =
+                  "flex flex-col items-center justify-center gap-2 rounded-lg bg-gray-100 p-3 text-center"
+
+                const content = (
+                  <>
+                    <Image
+                      src={client.logo}
+                      alt=""
+                      width={120}
+                      height={40}
+                      className="max-h-10 w-auto object-contain opacity-60 dark:opacity-100"
+                    />
+                    <span className="font-semibold text-gray-600">{client.name}</span>
+                  </>
+                )
+
+                return client.url ? (
+                  <a
+                    key={client.name}
+                    href={client.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${cardClass} hover:underline focus-visible:ring-2 focus-visible:ring-blue-600`}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div key={client.name} className={cardClass}>
+                    {content}
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>

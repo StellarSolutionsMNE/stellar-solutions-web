@@ -52,7 +52,9 @@ export default function LanguageDropdown() {
         aria-haspopup="true"
       >
         <img src={currentLanguage.flag} alt={currentLanguage.name} width={20} height={14} className="rounded-sm" />
-        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">{currentLanguage.code.toUpperCase()}</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">
+          {currentLanguage.code.toUpperCase()}
+        </span>
         <ChevronDown
           className={`w-4 h-4 text-gray-500 dark:text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
         />
@@ -60,22 +62,26 @@ export default function LanguageDropdown() {
 
       {isOpen && (
         <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 py-1 z-50">
-          {languages.map((lang) => (
-            <button
-              key={lang.code}
-              onClick={() => handleLanguageSelect(lang.code)}
-              className={`w-full flex items-center space-x-3 px-4 py-2 text-left hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors duration-200 ${
-                language === lang.code ? "bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-300" : "text-gray-700 dark:text-slate-200"
-              }`}
-            >
-              <img src={lang.flag} alt={lang.name} width={20} height={14} className="rounded-sm" />
-              <div className="flex flex-col">
-                <span className="text-sm font-medium">{lang.name}</span>
-                <span className="text-xs text-gray-500 dark:text-slate-400 uppercase">{lang.code}</span>
-              </div>
-              {language === lang.code && <div className="ml-auto w-2 h-2 bg-blue-600 rounded-full" />}
-            </button>
-          ))}
+          {languages
+            .filter((lang) => lang.code !== "ru" && lang.code !== "tr")
+            .map((lang) => (
+              <button
+                key={lang.code}
+                onClick={() => handleLanguageSelect(lang.code)}
+                className={`w-full flex items-center space-x-3 px-4 py-2 text-left hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors duration-200 ${
+                  language === lang.code
+                    ? "bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-300"
+                    : "text-gray-700 dark:text-slate-200"
+                }`}
+              >
+                <img src={lang.flag} alt={lang.name} width={20} height={14} className="rounded-sm" />
+                <div className="flex flex-col">
+                  <span className="text-sm font-medium">{lang.name}</span>
+                  <span className="text-xs text-gray-500 dark:text-slate-400 uppercase">{lang.code}</span>
+                </div>
+                {language === lang.code && <div className="ml-auto w-2 h-2 bg-blue-600 rounded-full" />}
+              </button>
+            ))}
         </div>
       )}
     </div>
