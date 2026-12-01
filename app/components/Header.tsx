@@ -57,6 +57,8 @@ export default function Header() {
           {/* Mobile menu button */}
           <div className="lg:hidden">
             <button
+              aria-label={t(isMenuOpen ? "nav.closeMenu" : "nav.openMenu")}
+              aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-200 hover:bg-gray-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
             >

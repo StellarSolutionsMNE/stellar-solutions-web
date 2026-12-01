@@ -14,6 +14,8 @@ const translations = {
   en: {
     // Navigation
     "nav.home": "Home",
+    "nav.openMenu": "Open menu",
+    "nav.closeMenu": "Close menu",
     "nav.about": "About",
     "nav.services": "Services",
     "nav.contact": "Contact",
@@ -73,6 +75,8 @@ const translations = {
     "services.data.features.five": "Reporting Solutions",
     "services.learn.more": "Learn More",
     "services.coments": "What Our Clients Say",
+    "testimonials.previous": "Previous testimonial",
+    "testimonials.next": "Next testimonial",
     "services.companies": "Trusted by Leading Companies",
     "services.process": "Our Process",
     "services.process.desc": "A proven methodology that ensures successful project delivery",
@@ -143,6 +147,8 @@ const translations = {
   me: {
     // Navigation
     "nav.home": "Početna",
+    "nav.openMenu": "Otvori meni",
+    "nav.closeMenu": "Zatvori meni",
     "nav.about": "O nama",
     "nav.services": "Usluge",
     "nav.contact": "Kontakt",
@@ -202,6 +208,8 @@ const translations = {
     "services.data.features.five": "Rješenja za Izvještavanje",
     "services.learn.more": "Saznajte Više",
     "services.coments": "Šta kažu naši klijenti",
+    "testimonials.previous": "Prethodna preporuka klijenta",
+    "testimonials.next": "Sljedeća preporuka klijenta",
     "services.companies": "Povjerenje vodećih kompanija",
     "services.process": "Naš proces",
     "services.process.desc": "Dokazana metodologija koja osigurava uspješnu realizaciju projekta",
@@ -273,6 +281,8 @@ const translations = {
   tr: {
     // Navigation
     "nav.home": "Ana Sayfa",
+    "nav.openMenu": "Menüyü aç",
+    "nav.closeMenu": "Menüyü kapat",
     "nav.about": "Hakkımızda",
     "nav.services": "Hizmetler",
     "nav.contact": "İletişim",
@@ -332,6 +342,8 @@ const translations = {
     "services.data.features.five": "Raporlama Çözümleri",
     "services.learn.more": "Daha Fazla Bilgi",
     "services.coments": "Müşterilerimiz Ne Diyor",
+    "testimonials.previous": "Önceki müşteri yorumu",
+    "testimonials.next": "Sonraki müşteri yorumu",
     "services.companies": "Önde gelen şirketlerin güveniyle",
     "services.process": "Sürecimiz",
     "services.process.desc": "Başarılı proje teslimatını sağlayan kanıtlanmış bir metodoloji",
@@ -402,6 +414,8 @@ const translations = {
   ru: {
     // Navigation
     "nav.home": "Главная",
+    "nav.openMenu": "Открыть меню",
+    "nav.closeMenu": "Закрыть меню",
     "nav.about": "О нас",
     "nav.services": "Услуги",
     "nav.contact": "Контакты",
@@ -461,6 +475,8 @@ const translations = {
     "services.data.features.five": "Решения для Отчетности",
     "services.learn.more": "Узнать больше",
     "services.coments": "Что говорят наши клиенты",
+    "testimonials.previous": "Предыдущий отзыв клиента",
+    "testimonials.next": "Следующий отзыв клиента",
     "services.companies": "Нам доверяют ведущие компании",
     "services.process": "Наш процесс",
     "services.process.desc": "Проверенная методология, обеспечивающая успешную реализацию проекта",
@@ -532,6 +548,8 @@ const translations = {
   de: {
     // Navigation
     "nav.home": "Startseite",
+    "nav.openMenu": "Menü öffnen",
+    "nav.closeMenu": "Menü schließen",
     "nav.about": "Über uns",
     "nav.services": "Dienstleistungen",
     "nav.contact": "Kontakt",
@@ -591,6 +609,8 @@ const translations = {
     "services.data.features.five": "Reporting-Lösungen",
     "services.learn.more": "Mehr erfahren",
     "services.coments": "Was unsere Kunden sagen",
+    "testimonials.previous": "Vorherige Kundenstimme",
+    "testimonials.next": "Nächste Kundenstimme",
     "services.companies": "Vertrauen führender Unternehmen",
     "services.process": "Unser Prozess",
     "services.process.desc": "Eine bewährte Methodik, die eine erfolgreiche Projektumsetzung sicherstellt",
