@@ -3,7 +3,7 @@ const nextConfig = {
   async redirects() {
     return ["/", "/about", "/services", "/contact", "/careers", "/work"].map((source) => ({
       source,
-      destination: source === "/" ? "/me" : `/me${source}`,
+      destination: source === "/" ? "/en" : `/en${source}`,
       permanent: true,
     }))
   },
