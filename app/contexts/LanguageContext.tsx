@@ -22,10 +22,10 @@ const translations = {
     "nav.careers": "Careers",
 
     // Hero Section
-    "hero.tagline": "Empowering Your Digital Future",
+    "hero.tagline": "Java engineering for systems you can’t switch off",
     "hero.subtitle":
-      "Leading IT solutions company in Montenegro, specializing in software development, consulting, and digital transformation.",
-    "hero.cta.contact": "Contact Us",
+      "We help teams in banking, retail and logistics modernize their software, one Spring Boot service at a time. Work with us remotely on a single integration or bring us in as a long-term B2B partner.",
+    "hero.cta.contact": "Discuss Your Project",
     "hero.cta.work": "See Our Work",
 
     // Services
